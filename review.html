@@ -35,7 +35,13 @@ details summary{cursor:pointer;color:var(--accent)}
 .md{font-size:.92rem} .md table{width:auto} .md td,.md th{text-align:left;white-space:normal}
 footer{color:var(--muted);font-size:.82rem;text-align:center}
 a{color:var(--accent)}
- body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-11-29 22:20</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-11-29｜「大盤、族群、強弱三項都順才進」拿新的兩週去試，優勢幾乎不見了</b></p>
+ body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-11-30 19:39</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-11-30｜全面盤點：修了六個小錯</b></p>
+<ul>
+<li>錯在哪：(1) 快報「局勢背景」下面那句「過去偏空的 9 天…」是寫死的，局勢是中性時也照樣出現。(2) 看盤比對每 5 分鐘的紀錄，每天都被隔天蓋掉，沒有累積下來。(3) 收盤資料晚到時，備戰名單會以為今天的已經做過，安靜結束，隔天就沒有新名單。(4) 盤後影片當天做過一次後，晚上會沿用傍晚的資料；法人、成交沒有標明是「上市」，跟晚間快報（上市加上櫃）數字對不起來。(5) 首頁兩張彩券卡黏在一起、「看盤對比」跟頁面標題「看盤比對」不一致。</li>
+<li>怎麼發現：使用者要求把全部東西重新盤點一次，分三路檢查台股、彩券與總控、手機網頁。</li>
+<li>改了什麼：那句話只在局勢偏空時才顯示；5 分鐘紀錄每天留一份；收盤資料不是今天就直接報錯、不做名單；影片每次重抓資料並標上「上市」，排程提早到 22:10；首頁版面與名稱修正。還沒改的（晚間快報新聞被切斷與重複、看盤比對收盤後大盤停在 13:31、幾處字太小）列進建議，之後處理。</li>
+</ul>
+<p><b>2026-11-29｜「大盤、族群、強弱三項都順才進」拿新的兩週去試，優勢幾乎不見了</b></p>
 <ul>
 <li>錯在哪：11/14 用兩個多月的盤中資料試打時，只有「三項都順才進」看起來是賺的，當時就寫了「樣本太少、兩週後重測」。這週把 11/16～11/27 這十天沒看過的資料加進去重測：三項都順的進場，平均一筆只剩幾十元，等於打平；而且賺的全部來自做空那一邊，做多那一邊是賠的。</li>
 <li>怎麼發現：每週優化照約定重跑盤中重播（資料從 59 天變 69 天），把新的十天單獨拿出來看。</li>
@@ -244,7 +250,13 @@ a{color:var(--accent)}
 <li>錯在哪：電腦或視窗被關，程式跑到一半就停了，連失敗都來不及記錄。</li>
 <li>怎麼發現：健康檢查比對 Windows 排程器的結果才看到。</li>
 <li>改了什麼：程式一開始就先寫「執行中」，以後被中斷也查得到。網頁內容會由下一個排程補上。</li>
-</ul></div></section><section><h2>六合彩</h2><div class="md"><p><b>目前的實際戰績（10/24 開始記錄，更新到 11/28 第 26/125 期）</b></p>
+</ul></div></section><section><h2>六合彩</h2><div class="md"><p><b>2026-11-30｜彩券看板的「槓龜機率」寫死一個數字</b></p>
+<ul>
+<li>錯在哪：看板寫「18 個不同號碼約 5% 會槓龜」（539 是 15 個約 7%），但三組號碼常有重複，實際不到那麼多個，機率比較高。</li>
+<li>怎麼發現：全面盤點時對照最近一期實際的號碼個數。</li>
+<li>改了什麼：改成兩個情況都寫（六合彩 18 個約 5%、剩 15 個約 10%；539 是 15 個約 7%、剩 13 個約 11%）。開獎是隨機的，這只是說明隨機的基準。</li>
+</ul>
+<p><b>目前的實際戰績（10/24 開始記錄，更新到 11/28 第 26/125 期）</b></p>
 <ul>
 <li>A 組：對了 11 期，六碼共中 10 個號碼。隨機選號平均大約中 8.1 個，還在運氣範圍內。</li>
 <li>B 組：對了 9 期，六碼共中 6 個號碼。隨機平均大約中 6.6 個，也在運氣範圍內。</li>
