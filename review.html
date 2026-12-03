@@ -35,7 +35,7 @@ details summary{cursor:pointer;color:var(--accent)}
 .md{font-size:.92rem} .md table{width:auto} .md td,.md th{text-align:left;white-space:normal}
 footer{color:var(--muted);font-size:.82rem;text-align:center}
 a{color:var(--accent)}
- body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-12-03 22:48</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-12-03｜開盤第一筆的價格不是真的開盤價</b></p>
+ body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-12-04 03:10</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-12-03｜開盤第一筆的價格不是真的開盤價</b></p>
 <ul>
 <li>錯在哪：開盤前還沒成交的那幾秒，程式把「買價和賣價的中間」當成一筆真的價格，還把它當成開盤價。例如 12/2 台玻被記成 71.75，但那天最高才 71.7，根本沒有這個價。結果「開盤就跳過價位」和開高開低的風險提醒可能判斷錯。</li>
 <li>怎麼發現：你要我全盤檢查，找了四位專家分頭查，其中一位拿快線紀錄去對官方開盤價，兩天 18 筆有 17 筆不一樣。</li>
@@ -292,7 +292,13 @@ a{color:var(--accent)}
 <li>錯在哪：電腦或視窗被關，程式跑到一半就停了，連失敗都來不及記錄。</li>
 <li>怎麼發現：健康檢查比對 Windows 排程器的結果才看到。</li>
 <li>改了什麼：程式一開始就先寫「執行中」，以後被中斷也查得到。網頁內容會由下一個排程補上。</li>
-</ul></div></section><section><h2>六合彩</h2><div class="md"><p><b>2026-11-30｜彩券看板的「槓龜機率」寫死一個數字</b></p>
+</ul></div></section><section><h2>六合彩</h2><div class="md"><p><b>2026-12-04｜你要我想辦法突破命中率：試了 32 種，沒有一種比隨機好</b></p>
+<ul>
+<li>做了什麼：照你說的找十種視角（數學、統計、賭徒、鄰號、尾數、區間、奇偶大小、干支、自己發想的、結合投票、逆向排除），六合彩、今彩 539 都測。先把最近三分之一的期數藏起來，方法只能用前面的資料，最後才拿藏起來的那段考一次。</li>
+<li>結果：沒有一種考過，也沒有一種「特別不會中」。鄰號 +1 和 −1 開出的機會都跟隨便一個號碼一樣，兩個之間也沒有差。車（排第一名的號碼）沒有比排最後的常中。逆向篩選的前提不成立：選的號碼不中是運氣，不是反指標，所以排除它們剩下的也不會變準。</li>
+<li>改了什麼：A、B 組的選法沒有換（沒考過的不換）。照你說的拿掉 C 組，今彩 539 的「遮住一期的測試」也刪了。</li>
+</ul>
+<p><b>2026-11-30｜彩券看板的「槓龜機率」寫死一個數字</b></p>
 <ul>
 <li>錯在哪：看板寫「18 個不同號碼約 5% 會槓龜」（539 是 15 個約 7%），但三組號碼常有重複，實際不到那麼多個，機率比較高。</li>
 <li>怎麼發現：全面盤點時對照最近一期實際的號碼個數。</li>
