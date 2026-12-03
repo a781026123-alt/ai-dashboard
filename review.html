@@ -35,7 +35,25 @@ details summary{cursor:pointer;color:var(--accent)}
 .md{font-size:.92rem} .md table{width:auto} .md td,.md th{text-align:left;white-space:normal}
 footer{color:var(--muted);font-size:.82rem;text-align:center}
 a{color:var(--accent)}
- body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-12-02 23:42</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-12-02｜盤後影片又有三句話不通順（開高走低的日子）</b></p>
+ body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-12-03 22:48</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-12-03｜開盤第一筆的價格不是真的開盤價</b></p>
+<ul>
+<li>錯在哪：開盤前還沒成交的那幾秒，程式把「買價和賣價的中間」當成一筆真的價格，還把它當成開盤價。例如 12/2 台玻被記成 71.75，但那天最高才 71.7，根本沒有這個價。結果「開盤就跳過價位」和開高開低的風險提醒可能判斷錯。</li>
+<li>怎麼發現：你要我全盤檢查，找了四位專家分頭查，其中一位拿快線紀錄去對官方開盤價，兩天 18 筆有 17 筆不一樣。</li>
+<li>改了什麼：改用交易所給的開盤價；還沒成交的那幾筆不拿來判斷。用 12/2、12/3 重播對照過才上線。</li>
+</ul>
+<p><b>2026-12-03｜新加的成交明細可能拖垮每分鐘快線</b></p>
+<ul>
+<li>錯在哪：當天才加的「進場推播附成交明細」，時間保護的起點算錯，最慢的情況會超過時間上限，整輪被中止、下一分鐘重推。</li>
+<li>怎麼發現：同一次全盤檢查，還沒在盤中實際跑之前就查到。</li>
+<li>改了什麼：超過 40 秒就不抓、每檔最多等 3 秒，抓不到就不附，不影響原本的推播。</li>
+</ul>
+<p><b>2026-12-03｜工作失敗要等到晚上才知道</b></p>
+<ul>
+<li>錯在哪：排程失敗只寫進紀錄檔，要等 23:30 健康檢查才處理；白天網頁停在舊資料你不會知道。</li>
+<li>怎麼發現：同一次全盤檢查。</li>
+<li>改了什麼：同一個工作連續失敗兩次，就推播到手機一次（一天最多一次）。</li>
+</ul>
+<p><b>2026-12-02｜盤後影片又有三句話不通順（開高走低的日子）</b></p>
 <ul>
 <li>錯在哪：今天大盤開高 722 點、收盤卻跌 288 點，影片照「跳空大漲」的句子唸成「今天的 288 點裡，有 722 點是開盤直接跳的」，結尾還說「有一大段是跳空給的」，意思整個反了。另外近五天高點明明「還沒過」，後面接「月線也站上了」；外資買最多的三檔裡出現「台驊控股 0 億」。</li>
 <li>怎麼發現：23:30 健康檢查把文字稿整篇讀過一遍。</li>
