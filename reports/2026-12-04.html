@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>台股當沖看板</title><style>
+/* 黑曜金（2026-11-11 使用者選定）：黑曜深藍底、香檳金重點、暖珍珠白文字、墨綠輔助；台股紅漲綠跌不變 */
+:root{--bg:#111827;--surface:#1a2333;--ink:#f4f0e6;--muted:#a9a495;--line:#2b3547;--accent:#d6b56d;--accent-soft:#2e2a1e;
+--up:#ff5a6e;--up-soft:#3a1c24;--down:#3ccb7f;--down-soft:#14302a;--warn:#f2a35e;--warn-soft:#33241a;--jade:#526b63;
+--gold-grad:linear-gradient(135deg,#f1d99a,#d6b56d 55%,#a9873f);
+--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--num:ui-monospace,Consolas,"Cascadia Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;padding:20px 16px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px}
+h1{font-size:1.6rem;margin:0;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent} h2{font-size:1.05rem;margin:0;color:var(--accent)} h2.up{color:var(--up)} h2.down{color:var(--down)} h3{font-size:.95rem;margin:.6em 0 .2em}
+.sub,.desc{color:var(--muted);font-size:.86rem;margin:0}
+section{background:var(--surface);border:1px solid rgba(214,181,109,.16);border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.warnbar{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.88rem}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)} .kpi small{color:var(--muted);display:block;font-size:.78rem}
+.kpi b{font-family:var(--num);font-size:1.25rem;color:var(--accent)} .kpi b.up{color:var(--up)} .kpi b.down{color:var(--down)}
+svg.spark{width:100%;height:56px;display:block}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{font:inherit;background:none;border:none;border-bottom:3px solid transparent;padding:6px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:.78rem;color:var(--muted);font-weight:500;cursor:pointer;user-select:none}
+th.l,td.l{text-align:left} td.num{font-family:var(--num)}
+.chip{display:inline-block;font-size:.75rem;padding:0 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.on{background:var(--jade);color:var(--ink);border-color:transparent}
+.chip.obs{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.few{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.chip.bad{background:var(--up-soft);color:var(--up);border-color:transparent}
+details summary{cursor:pointer;color:var(--accent)}
+.md{font-size:.92rem} .md table{width:auto} .md td,.md th{text-align:left;white-space:normal}
+footer{color:var(--muted);font-size:.82rem;text-align:center}
+a{color:var(--accent)}
+</style></head><body><div class="wrap"><header><div><h1>台股隔日當沖看板</h1><p class="sub">資料日 2026-12-04・產生於 2026-12-04 16:31・紅漲綠跌</p></div><p class="sub">資料：證交所、櫃買中心公開資料</p></header><p class="warnbar">本系統僅為個人研究與模擬交易，非投資建議；過去績效不代表未來。絕不自動下單。</p><section><h2>市場概況 2026-12-04</h2><div class="kpis"><div class="kpi"><small>上市 1080 檔</small><b class="down">-0.99%</b><small>漲 278・跌 716（普通股等權平均漲跌）</small></div><div class="kpi"><small>上櫃 864 檔</small><b class="down">-0.70%</b><small>漲 274・跌 526（普通股等權平均漲跌）</small></div></div><svg class="spark" viewBox="0 0 600 56" preserveAspectRatio="none" role="img" aria-label="近期上漲家數比例"><line x1="0" x2="600" y1="28.8" y2="28.8" stroke="var(--line)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" points="0.0,34.9 10.2,40.4 20.3,28.1 30.5,40.8 40.7,42.8 50.8,36.6 61.0,42.4 71.2,20.0 81.4,22.0 91.5,20.1 101.7,30.2 111.9,38.4 122.0,34.9 132.2,33.8 142.4,34.1 152.5,19.5 162.7,34.4 172.9,29.8 183.1,36.9 193.2,34.2 203.4,27.9 213.6,33.7 223.7,31.4 233.9,42.3 244.1,20.5 254.2,45.9 264.4,22.3 274.6,45.4 284.7,38.7 294.9,25.2 305.1,43.6 315.3,34.0 325.4,20.4 335.6,42.7 345.8,48.1 355.9,30.4 366.1,50.6 376.3,32.6 386.4,46.4 396.6,48.3 406.8,15.0 416.9,28.8 427.1,24.3 437.3,40.4 447.5,18.3 457.6,48.7 467.8,43.6 478.0,32.2 488.1,50.7 498.3,52.0 508.5,22.9 518.6,6.0 528.8,51.0 539.0,12.3 549.2,35.8 559.3,16.1 569.5,20.4 579.7,43.2 589.8,12.7 600.0,39.6"/></svg><p class="desc">折線是近 60 個交易日「上漲家數比例」，虛線為 50%。</p></section><section><h2>2026-12-07 當沖候選名單</h2><p class="warnbar">目前沒有「上線」的策略（策略要先通過 walk-forward 回測：驗證期獲利因子 &gt; 1.2 且樣本 ≥ 100）。所以正式名單是空的；下面「觀察中」的訊號照樣記錄、對答案，但不建議參考。</p><p class="desc">模擬規則（規格書第 2 版）：2026-12-07 開盤價進場（加 0.1% 滑價），開盤跳空超過 2% 或開在漲跌停就放棄；停損＝該股近 10 日平均振幅的一半、停利＝停損 2 倍，都沒碰到就收盤出場。只在大盤（0050／富櫃 50）站上 20 日線時做多、跌破時做空；20 日均成交金額 ≥ 2 億。「參考停損」用今日收盤價估，實際以開盤價計。每個策略顯示成交金額最大的 5 檔，成績則把所有觸發的都算進去。</p><div class="tabs" data-tabs><button class="tab" data-t="L" aria-selected="true">做多 0</button><button class="tab" data-t="S" aria-selected="false">做空 0</button></div><div data-pane="L"><p class="desc">沒有符合條件的股票。</p></div><div data-pane="S" hidden><p class="desc">沒有符合條件的股票。</p></div><details><summary>觀察中策略的訊號（0 檔，不列入名單）</summary><p class="desc">沒有符合條件的股票。</p></details></section><section><h2>策略檢討（白話）</h2><div class="md"><p>更新：2026-11-29（每週日晚上的「每週優化」會改寫這份）</p>
+<p>&gt; 僅為個人研究與模擬，非投資建議；過去績效不代表未來。系統只提醒、絕不下單。</p>
+<h3>一句話結論</h3>
+<p>正式推薦還是 0 檔，四個舊方法都沒有及格。這週最重要的一件事：<b>上上週唯一看起來有用的「大盤、族群、強弱三項都順才進」，拿這兩週沒看過的資料重測，優勢幾乎不見了</b>，剩下的一點點全靠做空那一邊。所以 11/26 把三個勾從主畫面拿掉是對的，現在畫面上只留真的測過、站得住的提醒。</p>
+<h3>每個方法錯在哪、怎麼改</h3>
+<p><b>多1 強勢延續</b>（今天大漲、量大、收在最高點附近，隔天買）</p>
+<ul>
+<li>錯在哪：隔天常開高走低，一買就套在高點。這週沒有新的訊號。</li>
+<li>現在：維持「停用」，只在背景記錄。</li>
+</ul>
+<p><b>多2 法人追價</b>（法人連買幾天，隔天買）</p>
+<ul>
+<li>錯在哪：法人買超大家都看得到，隔天開盤價早就反映了。這週另外把「法人連買」拆開測：它只讓隔天「開盤開比較高」，開盤之後到收盤沒有比較會漲，對當沖沒有幫助。</li>
+<li>現在：維持停用。</li>
+</ul>
+<p><b>空1 弱勢延續</b>（今天大跌、量大、收在最低點附近，隔天放空）</p>
+<ul>
+<li>錯在哪：上週大盤一路跌它是賺的，這週大盤暴彈，它整週是賠的。跌深的股票隔天很容易被急拉，放空就被軋。一週賺、一週賠，正好說明不能看單週成績。</li>
+<li>怎麼改：繼續觀察、不上線。</li>
+</ul>
+<p><b>空2 漲多反轉</b>（連漲好幾天、出現長上影線，隔天放空）</p>
+<ul>
+<li>錯在哪：這週沒有訊號。兩年加起來才二十幾筆，機會太少，看不出是真的有用還是運氣。</li>
+<li>怎麼改：繼續累積。</li>
+</ul>
+<p><b>當沖備戰名單</b></p>
+<ul>
+<li>錯在哪：這週發現三個「畫面寫得比實際好看」的問題，都已經改掉——(1) 開盤跳空直接開在價位外面，卻寫成已進場、已到止盈；(2) 一筆報價就跳過進場價和止盈，也被當成有成交；(3)「到止盈」把只是剛好不賠的第一格也算進去，數字漂亮但沒有意義。</li>
+<li>怎麼改：現在要真的穿過價位才算進場；成績只看「先到 2% 止盈還是先碰停損」。卡片另外加了紅字：個股開高很多時，過去有多少比例收盤鎖漲停、放空被鎖住會賠多少元。</li>
+<li>用多兩週的盤中資料重新試打，整體結論沒變：碰到價位就進還是賠的，開盤第一根進場最差，做多比做空差。</li>
+</ul>
+<h3>這週你提的想法，試的結果</h3>
+<ul>
+<li><b>開盤第一小時的高低點</b>（影片說至少會破一邊）：台股也是大多會破一邊，但那是必然、不是訊號；破高追多、破低追空，扣掉成本都約等於零。</li>
+<li><b>卡片上要列做多、做空的理由</b>：兩年資料一條一條測過才放上去。法人連買、族群強、站上月線這類只反映在隔天開盤；真正有差的是「開盤位置」——開很低的開盤後偏強、連漲後又開高的開盤後偏弱。</li>
+<li><b>融資增減</b>：補了一年資料來測。一般的融資增減對隔天當沖幾乎沒差；只有漲停股有一點差別，已放在卡片理由裡。</li>
+<li><b>用大盤推算個股該到哪、「該跟沒跟」</b>：個股跟大盤的倍數會變、範圍又很寬，落後的沒有補漲、超前的也沒有續強，不能當訊號。</li>
+<li><b>跳空日改看開盤 5 分鐘的高低點</b>：沒有比較好。重點是「跳空之後順著再追，平均是賠的」，卡片上只加這句提醒。</li>
+<li><b>把勝率從六成拉到七八成</b>（11/26 全盤複盤）：靠挑條件拉不上去。而且照現在「賺約 2%、停損三點多 %」的結構，要七成左右才剛好打平。比起勝率，更該看每天實際淨賺賠多少元。</li>
+</ul>
+<h3>這週學到的事</h3>
+<ul>
+<li><b>「唯一有用的條件」也要等新資料驗證。</b> 三項都順在舊資料很漂亮，換到新的兩週就接近打平。只在同一批資料裡挑出來的好結果，要先當成還沒證實。</li>
+<li><b>畫面上的進場和止盈，要是真的買得到的價位。</b> 看到進場時間和止盈時間都是 09:00，就要懷疑是跳空造成的假成交。</li>
+<li><b>同一份紀錄換個算法，勝率可以差三成。</b> 以後只用一種算法，並且一起報每天淨賺賠。</li>
+<li><b>資料少一半程式也不會叫。</b> 11/20 上市的法人資料整天沒進來，隔了週末才發現；現在每晚會數筆數。</li>
+</ul>
+<h3>接下來要做的</h3>
+<ul>
+<li>規則從 11/27 起固定 20 個交易日（到 12/24），中間只修錯誤、不換做法；新想法先記下來，到期一起評估。</li>
+<li>盤中 5 分鐘資料已改成每週六自動補存（現在 8/18～11/27，69 天）。</li>
+<li>12 月中用實際累積的紀錄檢查：順勢逆勢、隔日沖提醒、開盤預估準不準。11/24 以前的進場紀錄含跳空假進場，統計前會先排除。</li>
+<li>有通過驗證的方法才會變成正式推薦，到時候網頁最上面會直接寫出來。</li>
+</ul>
+<p>（詳細數字由系統自己記錄在 <code>reports/週檢討_日期.md</code> 與 <code>策略變更紀錄.md</code>，不顯示在網頁上。）</p></div></section><footer>本系統僅為個人研究與模擬交易，非投資建議；過去績效不代表未來。絕不自動下單。</footer></div><script>
+document.querySelectorAll('[data-tabs]').forEach(g=>{const bs=g.querySelectorAll('.tab');bs.forEach(b=>b.onclick=()=>{
+bs.forEach(x=>x.setAttribute('aria-selected',x===b));g.parentNode.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.t)})});
+document.querySelectorAll('table.sort').forEach(t=>t.querySelectorAll('th').forEach((h,i)=>h.onclick=()=>{
+const rows=[...t.tBodies[0].rows],asc=h.dataset.asc!=='1';h.dataset.asc=asc?'1':'0';
+const v=r=>{const s=r.cells[i].dataset.v??r.cells[i].innerText;const n=parseFloat(s.replace(/[,%+]/g,''));return isNaN(n)?s:n};
+rows.sort((a,b)=>{const x=v(a),y=v(b);return (x>y?1:x<y?-1:0)*(asc?1:-1)});rows.forEach(r=>t.tBodies[0].appendChild(r))}));
+</script></body></html>
