@@ -35,7 +35,19 @@ details summary{cursor:pointer;color:var(--accent)}
 .md{font-size:.92rem} .md table{width:auto} .md td,.md th{text-align:left;white-space:normal}
 footer{color:var(--muted);font-size:.82rem;text-align:center}
 a{color:var(--accent)}
- body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-12-17 04:24</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-12-16｜早上 10 點半到 11 點半，「看盤比對」頁停住快一小時</b></p>
+ body{background:#0f1520} .wrap{max-width:640px} header h1{font-size:20px;color:#a9a495;background:none;-webkit-text-fill-color:#a9a495} section{background:transparent;border:1px dashed #2b3547;box-shadow:none;border-radius:10px} section h2{font-size:14px;color:#a9a495;letter-spacing:.05em} .md,.desc{font-size:13.5px;color:#b9b4a6;line-height:1.75} .md p{margin:.9em 0 .2em} .md ul{margin:0;padding-left:1.2em} .md b{color:#d8d2c0}</style><body><div class=wrap><header><div><h1>📝 備註：修正錯誤與檢討</h1><p class=sub>更新 2026-12-17 23:41</p></div><a href="index.html">回首頁</a></header><div class="desc"><p>最新的寫在最上面。每天 23:30 的健康檢查、每週日的優化，只要發現錯誤或改了東西，就會補一條在這裡。</p></div><section><h2>台股</h2><div class="md"><p><b>2026-12-17｜看盤比對頁收盤後的大盤點數多了 100 點</b></p>
+<ul>
+<li>錯在哪：頁面停在 13:31 的大盤 38,367 點，正式收盤是 38,267 點。那一刻證交所的指數還沒算進收盤最後一盤。</li>
+<li>怎麼發現：晚上健康檢查拿頁面跟證交所收盤數字對照。</li>
+<li>改了什麼：收盤後改用正式收盤，並標明「收盤」。今天的頁面已重做。</li>
+</ul>
+<p><b>2026-12-17｜盤中證交所報價還是很慢，看盤比對頁漏了五次更新</b></p>
+<ul>
+<li>錯在哪：只要大盤指數那一批抓不到，整輪資料就作廢。你選的股走每分鐘那條線，整天只少四分鐘。</li>
+<li>怎麼發現：系統自己記下失敗，晚上健康檢查查原因。</li>
+<li>改了什麼：大盤指數抓不到時，改用每分鐘那條線剛抓到的數字，其他股票照常更新。用模擬的方式測過，明天盤中再確認。證交所為什麼變慢還沒查到。</li>
+</ul>
+<p><b>2026-12-16｜早上 10 點半到 11 點半，「看盤比對」頁停住快一小時</b></p>
 <ul>
 <li>錯在哪：證交所的即時報價那段時間很慢，系統要抓約 500 檔，只要有一批卡住就整輪等到超時，頁面沒更新。那段剛好是大盤從大跌拉回來的時候。你選的 6 檔走另一條每分鐘的線，只漏了 1 分鐘；其他股票那段的進出場時間會比較粗。</li>
 <li>怎麼發現：系統連續失敗時有推播到手機，晚上健康檢查查原因。</li>
